@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveSync - ライバー活動支援ポータル</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #fffdf5;
+      color: #18181b;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      /* 方眼ノート柄 */
+      background-image: linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .pop-card {
+      background: #ffffff;
+      border: 2px solid #18181b;
+      box-shadow: 4px 4px 0px #18181b;
+    }
+    .pop-btn {
+      border: 2px solid #18181b;
+      box-shadow: 2px 2px 0px #18181b;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .pop-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #18181b;
+    }
+    .pop-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #18181b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ヘッダー -->
+  <header class="bg-white border-b-2 border-zinc-900 px-6 py-3 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 bg-blue-600 text-white font-extrabold text-lg rounded-xl border-2 border-zinc-900 shadow-[2px_2px_0px_#18181b]">LiveSync</span>
+        <span class="text-xs font-bold text-zinc-500 hidden sm:inline">ライバー活動支援ポータル</span>
+      </div>
+
+      <!-- モード切替タブ -->
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <button id="btn-mode-public" onclick="setMode('public')" class="px-4 py-2 rounded-xl bg-amber-300 text-zinc-900 pop-btn flex items-center gap-1.5">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>公開ページ</span>
+        </button>
+        <button id="btn-mode-studio" onclick="setMode('studio')" class="px-4 py-2 rounded-xl bg-white text-zinc-700 border-2 border-zinc-900 hover:bg-zinc-50 flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>管理スタジオ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- 1. リスナー向け公開ポータル VIEW (/@denpa_chan) -->
+  <!-- ========================================== -->
+  <main id="view-public" class="flex-1 max-w-4xl mx-auto w-full px-4 py-8 space-y-8">
+    
+    <!-- プロフィールカード -->
+    <section class="pop-card rounded-2xl p-6 md:p-8">
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+        <div class="relative shrink-0">
+          <img src="avatar.png" alt="電波ちゃん" class="w-28 h-28 rounded-2xl object-cover border-2 border-zinc-900 bg-blue-50">
+          <span class="absolute -top-2.5 -right-2.5 px-2.5 py-0.5 bg-red-500 text-white text-xs font-extrabold rounded-full border-2 border-zinc-900 shadow-[2px_2px_0px_#18181b]">
+            LIVE!
+          </span>
+        </div>
+        <div class="flex-1 text-center md:text-left">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+            <h1 class="text-2xl font-extrabold text-zinc-900">電波ちゃん</h1>
+            <span class="px-2 py-0.5 bg-blue-100 text-blue-800 border-2 border-zinc-900 rounded-md text-xs font-bold">@denpa_chan</span>
+          </div>
+          <p class="text-sm text-zinc-700 font-medium leading-relaxed mb-4 max-w-xl">
+            歌枠・深夜ゲーム実況・雑談を中心に活動中！今週の配信予定をチェックして遊びに来てね！
+          </p>
+          <div class="flex flex-wrap justify-center md:justify-start gap-2.5">
+            <a href="https://youtube.com" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-red-500 text-white text-xs font-bold pop-btn flex items-center gap-1.5">
+              <i data-lucide="youtube" class="w-4 h-4"></i> YouTube
+            </a>
+            <a href="https://x.com" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-white text-zinc-900 text-xs font-bold pop-btn flex items-center gap-1.5">
+              <i data-lucide="twitter" class="w-4 h-4"></i> X (Twitter)
+            </a>
+            <a href="https://twitch.tv" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-purple-200 text-zinc-900 text-xs font-bold pop-btn flex items-center gap-1.5">
+              <i data-lucide="twitch" class="w-4 h-4"></i> Twitch
+            </a>
+            <a href="#" class="px-3.5 py-1.5 rounded-xl bg-amber-300 text-zinc-900 text-xs font-bold pop-btn flex items-center gap-1.5">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> 質問箱
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- スケジュール一覧 -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-xl font-extrabold text-zinc-900">今週の配信スケジュール</h2>
+          <span class="px-2.5 py-0.5 bg-zinc-900 text-white text-xs font-bold rounded-md">11/30 - 12/06</span>
+        </div>
+        <button onclick="downloadICS()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold pop-btn flex items-center gap-1.5">
+          <i data-lucide="calendar-plus" class="w-4 h-4"></i> iCalに一括保存 (.ics)
+        </button>
+      </div>
+
+      <div id="schedule-cards-list" class="space-y-3">
+        <!-- JSで動的レンダリング -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 2. ライバー管理スタジオ VIEW (/studio) -->
+  <!-- ========================================== -->
+  <main id="view-studio" class="flex-1 max-w-6xl mx-auto w-full px-4 py-8 hidden space-y-6">
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold text-zinc-900 flex items-center gap-2">
+          <i data-lucide="palette" class="w-6 h-6 text-blue-600"></i>
+          <span>スケジュール管理 ＆ 画像作成スタジオ</span>
+        </h1>
+        <p class="text-xs text-zinc-600 font-medium">予定を入れるだけで、公開ページとX投稿用の週間スケジュール画像が自動で作れます。</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="loadSampleData()" class="px-3.5 py-2 rounded-xl bg-white text-zinc-900 text-xs font-bold pop-btn flex items-center gap-1.5">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>サンプル読込</span>
+        </button>
+        <button onclick="downloadScheduleImage()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold pop-btn flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>スケジュール画像を保存 (PNG)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2カラム構成 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- 左ペイン: 入力・調整 (5 cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- 立ち絵・テーマ設定 -->
+        <div class="pop-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-sm font-extrabold text-zinc-900 flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4 text-blue-600"></i>
+            <span>画像デザイン設定</span>
+          </h3>
+
+          <div>
+            <label class="block text-xs text-zinc-600 mb-1.5 font-bold">カラーテーマ</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setTheme('bluenote')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-100 border-2 border-zinc-900 text-blue-900 text-center theme-btn" data-theme="bluenote">
+                Blue Note
+              </button>
+              <button onclick="setTheme('strawberry')" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border-2 border-zinc-900 text-zinc-600 text-center theme-btn" data-theme="strawberry">
+                Strawberry
+              </button>
+              <button onclick="setTheme('mintsoda')" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border-2 border-zinc-900 text-zinc-600 text-center theme-btn" data-theme="mintsoda">
+                Mint Soda
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t-2 border-zinc-100">
+            <div class="flex justify-between text-xs text-zinc-700 font-bold">
+              <span>立ち絵サイズ</span>
+              <span id="val-scale" class="text-blue-600">100%</span>
+            </div>
+            <input type="range" id="input-scale" min="60" max="150" value="100" oninput="updateAvatarTransform()" class="w-full accent-blue-600">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <span class="text-xs text-zinc-700 font-bold">左右位置 (X)</span>
+              <input type="range" id="input-pos-x" min="-150" max="150" value="0" oninput="updateAvatarTransform()" class="w-full accent-blue-600">
+            </div>
+            <div class="space-y-1">
+              <span class="text-xs text-zinc-700 font-bold">上下位置 (Y)</span>
+              <input type="range" id="input-pos-y" min="-100" max="100" value="0" oninput="updateAvatarTransform()" class="w-full accent-blue-600">
+            </div>
+          </div>
+        </div>
+
+        <!-- 配信枠入力リスト -->
+        <div class="pop-card rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-zinc-900 flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <i data-lucide="calendar" class="w-4 h-4 text-blue-600"></i>
+              <span>今週の配信枠 (7日分)</span>
+            </span>
+          </h3>
+          <div class="space-y-2.5" id="studio-schedule-inputs">
+            <!-- JS生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 右ペイン: 1080p プレビュー (7 cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="pop-card rounded-2xl p-4 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-extrabold text-zinc-900 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-zinc-900"></span>
+              X投稿用プレビュー (1920×1080)
+            </span>
+            <button onclick="downloadScheduleImage()" class="px-3.5 py-1.5 rounded-lg bg-amber-300 text-zinc-900 text-xs font-extrabold pop-btn flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> 保存する
+            </button>
+          </div>
+
+          <div class="relative w-full rounded-xl overflow-hidden border-2 border-zinc-900 bg-zinc-100 aspect-video">
+            <canvas id="schedule-canvas" width="1920" height="1080" class="w-full h-full object-contain"></canvas>
+          </div>
+        </div>
+
+        <!-- X投稿用テキスト生成 -->
+        <div class="pop-card rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between items-center">
+            <h4 class="text-xs font-extrabold text-zinc-900 flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-3.5 h-3.5 text-blue-600"></i>
+              <span>X投稿用テキスト</span>
+            </h4>
+            <button onclick="copyTweetText()" class="px-3 py-1 rounded-lg bg-zinc-100 border border-zinc-900 text-xs font-bold text-zinc-900 hover:bg-zinc-200 flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i> コピー
+            </button>
+          </div>
+          <textarea id="tweet-text-area" rows="4" readonly class="w-full rounded-xl bg-zinc-50 border-2 border-zinc-900 p-3 text-xs text-zinc-800 font-medium resize-none focus:outline-none"></textarea>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="mt-auto border-t-2 border-zinc-900 bg-white py-5 text-center text-xs font-bold text-zinc-500">
+    <p>LiveSync // ライバー活動支援ポータル</p>
+  </footer>
+
+  <script>
+    let currentTheme = 'bluenote';
+    let avatarTransform = { scale: 1.0, x: 0, y: 0 };
+    let avatarImg = new Image();
+    avatarImg.src = 'avatar.png';
+    avatarImg.onload = () => drawScheduleCanvas();
+
+    const initialSchedule = [
+      { day: 'MON', jaDay: '月', date: '11/30', time: '20:00', title: '新曲初披露・電波ソング歌枠', category: '歌枠', url: 'https://youtube.com', collab: '' },
+      { day: 'TUE', jaDay: '火', date: '12/01', time: '21:00', title: 'Minecraft 巨大地下帝国開拓 #12', category: 'ゲーム', url: 'https://youtube.com', collab: '' },
+      { day: 'WED', jaDay: '水', date: '12/02', time: '23:00', title: 'マシュマロ質問回答＆今週の裏話', category: '雑談', url: 'https://youtube.com', collab: '' },
+      { day: 'THU', jaDay: '木', date: '12/03', time: '--:--', title: '動画編集・ダンスレッスン', category: 'お休み', url: '', collab: '' },
+      { day: 'FRI', jaDay: '金', date: '12/04', time: '22:00', title: 'APEX チャンピオン耐久', category: 'コラボ', url: 'https://youtube.com', collab: 'w/ ピエリ, 青汁' },
+      { day: 'SAT', jaDay: '土', date: '12/05', time: '19:00', title: '名作アニメ映画をみんなで見よう会', category: '企画', url: 'https://twitch.tv', collab: '' },
+      { day: 'SUN', jaDay: '日', date: '12/06', time: '20:00', title: '日曜夜のまったり振り返り配信', category: '定期', url: 'https://youtube.com', collab: '' },
+    ];
+
+    let scheduleData = JSON.parse(JSON.stringify(initialSchedule));
+
+    function setMode(mode) {
+      const publicView = document.getElementById('view-public');
+      const studioView = document.getElementById('view-studio');
+      const btnPublic = document.getElementById('btn-mode-public');
+      const btnStudio = document.getElementById('btn-mode-studio');
+
+      if (mode === 'public') {
+        publicView.classList.remove('hidden');
+        studioView.classList.add('hidden');
+        btnPublic.className = 'px-4 py-2 rounded-xl bg-amber-300 text-zinc-900 pop-btn flex items-center gap-1.5';
+        btnStudio.className = 'px-4 py-2 rounded-xl bg-white text-zinc-700 border-2 border-zinc-900 hover:bg-zinc-50 flex items-center gap-1.5';
+        renderPublicSchedule();
+      } else {
+        publicView.classList.add('hidden');
+        studioView.classList.remove('hidden');
+        btnStudio.className = 'px-4 py-2 rounded-xl bg-amber-300 text-zinc-900 pop-btn flex items-center gap-1.5';
+        btnPublic.className = 'px-4 py-2 rounded-xl bg-white text-zinc-700 border-2 border-zinc-900 hover:bg-zinc-50 flex items-center gap-1.5';
+        renderStudioInputs();
+        drawScheduleCanvas();
+        updateTweetText();
+      }
+      lucide.createIcons();
+    }
+
+    function renderPublicSchedule() {
+      const container = document.getElementById('schedule-cards-list');
+      container.innerHTML = '';
+
+      scheduleData.forEach(item => {
+        const isOff = item.category === 'お休み';
+        const card = document.createElement('div');
+        card.className = `pop-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isOff ? 'bg-zinc-100' : 'bg-white'}`;
+
+        let dateBg = 'bg-blue-100 text-blue-800';
+        if (item.day === 'SAT') dateBg = 'bg-sky-100 text-sky-800';
+        if (item.day === 'SUN') dateBg = 'bg-rose-100 text-rose-800';
+        if (isOff) dateBg = 'bg-zinc-200 text-zinc-600';
+
+        let catBg = 'bg-pink-200';
+        if (item.category === 'ゲーム') catBg = 'bg-cyan-200';
+        if (item.category === '雑談') catBg = 'bg-purple-200';
+        if (item.category === 'コラボ') catBg = 'bg-amber-200';
+        if (item.category === 'お休み') catBg = 'bg-white text-zinc-600';
+
+        const gcalUrl = isOff ? '#' : `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('【配信】電波ちゃん / ' + item.title)}`;
+
+        card.innerHTML = `
+          <div class="flex items-center gap-4 ${isOff ? 'opacity-70' : ''}">
+            <div class="px-3 py-1.5 rounded-lg ${dateBg} border-2 border-zinc-900 text-center shrink-0 w-20">
+              <div class="text-[11px] font-extrabold">${item.date} ${item.jaDay}</div>
+              <div class="text-sm font-extrabold text-zinc-900">${item.time}</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="inline-block px-2 py-0.5 rounded ${catBg} border border-zinc-900 text-zinc-900 text-[11px] font-extrabold">${item.category}</span>
+                ${item.collab ? `<span class="text-xs font-bold text-zinc-600">${item.collab}</span>` : ''}
+              </div>
+              <div class="text-sm font-extrabold text-zinc-900">${item.title}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 justify-end">
+            ${!isOff ? `
+              <a href="${gcalUrl}" target="_blank" class="px-3 py-1.5 rounded-lg bg-white text-zinc-900 text-xs font-bold pop-btn">予定追加</a>
+              <a href="${item.url}" target="_blank" class="px-4 py-1.5 rounded-lg bg-amber-300 text-zinc-900 text-xs font-extrabold pop-btn">待機所</a>
+            ` : `<span class="text-xs font-bold text-zinc-500 px-3">配信なし</span>`}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function downloadICS() {
+      let icsContent = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LiveSync//JA', 'X-WR-CALNAME:電波ちゃん 配信予定'];
+      scheduleData.forEach((item, i) => {
+        if (item.category === 'お休み') return;
+        const year = 2026;
+        const [month, day] = item.date.split('/');
+        const [hour, min] = item.time.split(':');
+        const dtstart = `${year}${month.padStart(2, '0')}${day.padStart(2, '0')}T${hour.padStart(2, '0')}${min.padStart(2, '0')}00`;
+        const dtend = `${year}${month.padStart(2, '0')}${day.padStart(2, '0')}T${String((parseInt(hour, 10) + 2) % 24).padStart(2, '0')}${min.padStart(2, '0')}00`;
+        icsContent.push('BEGIN:VEVENT', `UID:livesync-${i}@livesync.fan`, `DTSTART:${dtstart}`, `DTEND:${dtend}`, `SUMMARY:${item.title}`, 'END:VEVENT');
+      });
+      icsContent.push('END:VCALENDAR');
+      const blob = new Blob([icsContent.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.setAttribute('download', 'denpa_chan_schedule.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function renderStudioInputs() {
+      const container = document.getElementById('studio-schedule-inputs');
+      container.innerHTML = '';
+      scheduleData.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl bg-zinc-50 border-2 border-zinc-900 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-extrabold text-zinc-900">${item.date} (${item.jaDay})</span>
+            <input type="text" value="${item.time}" onchange="updateScheduleItem(${index}, 'time', this.value)" class="w-16 bg-white border-2 border-zinc-900 rounded-lg px-2 py-0.5 text-xs text-zinc-900 text-center font-bold">
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <select onchange="updateScheduleItem(${index}, 'category', this.value)" class="col-span-1 bg-white border-2 border-zinc-900 rounded-lg px-2 py-1 text-xs font-bold text-zinc-900">
+              <option value="歌枠" ${item.category === '歌枠' ? 'selected' : ''}>歌枠</option>
+              <option value="ゲーム" ${item.category === 'ゲーム' ? 'selected' : ''}>ゲーム</option>
+              <option value="雑談" ${item.category === '雑談' ? 'selected' : ''}>雑談</option>
+              <option value="コラボ" ${item.category === 'コラボ' ? 'selected' : ''}>コラボ</option>
+              <option value="企画" ${item.category === '企画' ? 'selected' : ''}>企画</option>
+              <option value="定期" ${item.category === '定期' ? 'selected' : ''}>定期</option>
+              <option value="お休み" ${item.category === 'お休み' ? 'selected' : ''}>お休み</option>
+            </select>
+            <input type="text" value="${item.title}" onchange="updateScheduleItem(${index}, 'title', this.value)" class="col-span-3 bg-white border-2 border-zinc-900 rounded-lg px-2 py-1 text-xs font-bold text-zinc-900">
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function updateScheduleItem(index, field, value) {
+      scheduleData[index][field] = value;
+      drawScheduleCanvas();
+      updateTweetText();
+    }
+
+    function loadSampleData() {
+      scheduleData = JSON.parse(JSON.stringify(initialSchedule));
+      renderStudioInputs();
+      drawScheduleCanvas();
+      updateTweetText();
+    }
+
+    function setTheme(theme) {
+      currentTheme = theme;
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        if (btn.dataset.theme === theme) {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-100 border-2 border-zinc-900 text-blue-900 text-center theme-btn';
+        } else {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-white border-2 border-zinc-900 text-zinc-600 text-center theme-btn';
+        }
+      });
+      drawScheduleCanvas();
+    }
+
+    function updateAvatarTransform() {
+      avatarTransform.scale = parseInt(document.getElementById('input-scale').value, 10) / 100.0;
+      avatarTransform.x = parseInt(document.getElementById('input-pos-x').value, 10);
+      avatarTransform.y = parseInt(document.getElementById('input-pos-y').value, 10);
+      document.getElementById('val-scale').textContent = `${Math.round(avatarTransform.scale * 100)}%`;
+      drawScheduleCanvas();
+    }
+
+    // --- パターン2準拠: 1920x1080 ポップ・アーカイブ 週間スケジュール画像生成 ---
+    function drawScheduleCanvas() {
+      const canvas = document.getElementById('schedule-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1920;
+      const H = 1080;
+
+      // テーマカラー定義
+      const palettes = {
+        bluenote: { bg: '#fffdf5', grid: 'rgba(37, 99, 235, 0.08)', main: '#2563eb', accent: '#fcd34d', badge: '#dbeafe' },
+        strawberry: { bg: '#fff5f7', grid: 'rgba(225, 29, 72, 0.07)', main: '#e11d48', accent: '#fde047', badge: '#ffe4e6' },
+        mintsoda: { bg: '#f4fbf9', grid: 'rgba(13, 148, 136, 0.08)', main: '#0d9488', accent: '#fef08a', badge: '#ccfbf1' }
+      };
+      const pal = palettes[currentTheme];
+
+      // 1. クリーム背景 ＋ 方眼ノート柄
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 2;
+      for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // 2. 右側：立ち絵描画
+      if (avatarImg.complete) {
+        ctx.save();
+        const baseH = 1150 * avatarTransform.scale;
+        const baseW = (avatarImg.width / avatarImg.height) * baseH;
+        const drawX = 1160 + avatarTransform.x * 2.5;
+        const drawY = 60 + avatarTransform.y * 2.5;
+        ctx.drawImage(avatarImg, drawX, drawY, baseW, baseH);
+        ctx.restore();
+      }
+
+      // 3. 左上：ヘッダーバッジ＆タイトル（ポップ・ステッカー調）
+      ctx.save();
+      // タイトル
+      ctx.font = '900 64px "M PLUS Rounded 1c", sans-serif';
+      ctx.fillStyle = '#18181b';
+      ctx.fillText('今週の配信スケジュール', 100, 118);
+
+      // 期間ステッカー
+      ctx.fillStyle = pal.main;
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(100, 145, 360, 48, 12); ctx.fill(); ctx.stroke();
+      ctx.font = '800 26px "M PLUS Rounded 1c", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('2026.11.30 - 12.06', 124, 179);
+
+      // ライバー名
+      ctx.font = '800 32px "M PLUS Rounded 1c", sans-serif';
+      ctx.fillStyle = '#18181b';
+      ctx.fillText('電波ちゃん (@denpa_chan)', 485, 180);
+      ctx.restore();
+
+      // 4. 7日分のポップ・カード（ハードシャドウ付き）
+      const startY = 230;
+      const cardH = 98;
+      const cardGap = 16;
+      const cardW = 1040;
+
+      scheduleData.forEach((item, i) => {
+        const y = startY + i * (cardH + cardGap);
+        const isOff = item.category === 'お休み';
+
+        ctx.save();
+        // ハードシャドウ
+        ctx.fillStyle = '#18181b';
+        ctx.beginPath(); ctx.roundRect(106, y + 6, cardW, cardH, 16); ctx.fill();
+
+        // カード本体
+        ctx.fillStyle = isOff ? '#f4f4f5' : '#ffffff';
+        ctx.strokeStyle = '#18181b';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(100, y, cardW, cardH, 16); ctx.fill(); ctx.stroke();
+
+        // 日付ブロック
+        ctx.fillStyle = isOff ? '#e4e4e7' : pal.badge;
+        ctx.beginPath(); ctx.roundRect(118, y + 14, 130, 70, 10); ctx.fill(); ctx.stroke();
+
+        ctx.font = '800 20px "M PLUS Rounded 1c", sans-serif';
+        ctx.fillStyle = '#18181b';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${item.date} (${item.jaDay})`, 118 + 65, y + 42);
+        ctx.font = '900 24px "M PLUS Rounded 1c", sans-serif';
+        ctx.fillText(item.time, 118 + 65, y + 72);
+        ctx.textAlign = 'left';
+
+        // カテゴリバッジ
+        ctx.fillStyle = isOff ? '#ffffff' : pal.accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(272, y + 28, 110, 42, 10); ctx.fill(); ctx.stroke();
+        ctx.font = '800 20px "M PLUS Rounded 1c", sans-serif';
+        ctx.fillStyle = '#18181b';
+        ctx.textAlign = 'center';
+        ctx.fillText(item.category, 272 + 55, y + 56);
+        ctx.textAlign = 'left';
+
+        // タイトル
+        ctx.font = '800 28px "M PLUS Rounded 1c", sans-serif';
+        ctx.fillStyle = isOff ? '#71717a' : '#18181b';
+        const displayTitle = item.title.length > 23 ? item.title.slice(0, 22) + '…' : item.title;
+        ctx.fillText(displayTitle, 405, y + 60);
+
+        ctx.restore();
+      });
+    }
+
+    function downloadScheduleImage() {
+      const canvas = document.getElementById('schedule-canvas');
+      const link = document.createElement('a');
+      link.download = 'denpa_chan_schedule_20261130.png';
+      link.href = canvas.toDataURL('image/png', 1.0);
+      link.click();
+    }
+
+    function updateTweetText() {
+      const lines = [
+        '【今週の配信スケジュール】',
+        '2026.11.30 - 12.06',
+        '',
+        ...scheduleData.map(s => `${s.date}(${s.jaDay}) ${s.time}〜 ${s.title}`),
+        '',
+        'カレンダー登録＆詳細はこちらから',
+        'https://livesync.fan/@denpa_chan',
+        '#電波ちゃん生放送 #VTuberスケジュール'
+      ];
+      document.getElementById('tweet-text-area').value = lines.join('\n');
+    }
+
+    function copyTweetText() {
+      const area = document.getElementById('tweet-text-area');
+      area.select();
+      navigator.clipboard.writeText(area.value);
+      alert('X投稿用テキストをコピーしました！');
+    }
+
+    setMode('public');
+  </script>
+</body>
+</html>
